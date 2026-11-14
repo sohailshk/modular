@@ -770,6 +770,26 @@ def test_init_variadic_list() raises:
     assert_equal(p[1], [2, 3])
 
 
+def test_init_variadic_default_capacity_length() raises:
+    # A deque built from exactly `default_capacity` values must not be empty.
+    # fmt: off
+    var q: Deque[Int] = [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+        16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+        32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+        48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+    ]
+    # fmt: on
+    assert_equal(len(q), 64)
+    assert_equal(q[0], 0)
+    assert_equal(q[63], 63)
+    q.append(64)
+    assert_equal(len(q), 65)
+    assert_equal(q[64], 64)
+    assert_equal(q.popleft(), 0)
+    assert_equal(len(q), 64)
+
+
 def test_copy_trivial() raises:
     var q = Deque(1, 2, 3)
 

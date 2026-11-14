@@ -207,6 +207,10 @@ struct Deque[ElementType: Movable](
         # keyword constructor, which requires `Deinitable`) so the
         # variadic constructor works for any `Movable` element type.
         var deque_capacity = next_power_of_two(capacity)
+        # A full buffer would have `head == tail`, which reads as empty, so
+        # keep room for at least one more slot than there are values.
+        if deque_capacity == args_length:
+            deque_capacity <<= 1
         self._capacity = deque_capacity
         self._data = alloc(
             Layout[Self.ElementType](length=deque_capacity)
